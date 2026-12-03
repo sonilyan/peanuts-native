@@ -88,6 +88,10 @@ void vka_perf_thread(int nice) {
     static __thread int in;
     if (in) return;
     in = 1;
+
+    nice = VKA_ENV("DM_VK_REPLAY_NICE", -8);
+    if (nice < -20 || nice > 19) nice = -8;
+
     if (nice) setpriority(PRIO_PROCESS, 0, nice);
     if (!avail()) return;
     int32_t t = (int32_t)gettid();
